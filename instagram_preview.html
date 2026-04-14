@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flow AI — Vista Previa Instagram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #06060e;
+      --surface:  #0d0d1b;
+      --card:     #10101e;
+      --border:   rgba(255,255,255,0.07);
+      --blue:     #3b82f6;
+      --blue-l:   #60a5fa;
+      --blue-dim: rgba(59,130,246,0.12);
+      --purple:   #7c3aed;
+      --green:    #10b981;
+      --text:     #f1f5f9;
+      --muted:    #94a3b8;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #121212;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem 4rem;
+      gap: 2rem;
+    }
+
+    h1.page-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── Phone shell ───────────────────────── */
+    .phone {
+      width: 375px;
+      background: #000;
+      border-radius: 48px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 0 2px #2a2a2a;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .phone-notch {
+      height: 36px;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 10;
+    }
+    .phone-notch::after {
+      content: '';
+      width: 120px;
+      height: 20px;
+      background: #1a1a1a;
+      border-radius: 0 0 16px 16px;
+    }
+
+    .instagram-app {
+      background: #000;
+      min-height: 780px;
+      overflow: hidden;
+    }
+
+    /* ── Instagram top bar ─────────────────── */
+    .ig-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 8px;
+      border-bottom: 1px solid #262626;
+    }
+    .ig-username {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+    .ig-topbar-icons {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .ig-topbar-icons svg {
+      width: 24px; height: 24px;
+      color: #fff; fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ── Profile section ───────────────────── */
+    .ig-profile {
+      padding: 16px 16px 0;
+    }
+
+    .ig-profile-top {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 14px;
+    }
+
+    .ig-avatar-ring {
+      width: 84px; height: 84px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .ig-avatar-inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #000;
+    }
+    .ig-avatar-inner svg {
+      width: 36px; height: 36px;
+      color: #fff;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ig-stats {
+      display: flex;
+      gap: 0;
+      flex: 1;
+      justify-content: space-around;
+    }
+    .ig-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .ig-stat strong {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .ig-stat span {
+      font-size: 12px;
+      color: #a8a8a8;
+    }
+
+    .ig-bio {
+      margin-bottom: 12px;
+    }
+    .ig-bio .name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .ig-bio .desc {
+      font-size: 13px;
+      color: #fff;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+    .ig-bio .link {
+      font-size: 13px;
+      color: #6aaff5;
+      margin-top: 3px;
+      display: block;
+    }
+
+    .ig-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .ig-btn {
+      flex: 1;
+      padding: 7px;
+      border-radius: 8px;
+      border: 1px solid #363636;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+    }
+    .ig-btn-follow {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    /* ── Stories highlights ────────────────── */
+    .ig-highlights {
+      display: flex;
+      gap: 16px;
+      padding: 4px 16px 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid #262626;
+    }
+    .ig-highlights::-webkit-scrollbar { display: none; }
+
+    .ig-highlight {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .ig-hl-ring {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      border: 1px solid #363636;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1a1a1a;
+      font-size: 22px;
+    }
+    .ig-hl-label {
+      font-size: 11px;
+      color: #fff;
+      text-align: center;
+    }
+
+    /* ── Grid tabs ─────────────────────────── */
+    .ig-tabs {
+      display: flex;
+      border-bottom: 1px solid #262626;
+    }
+    .ig-tab {
+      flex: 1;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .ig-tab.active {
+      border-bottom: 2px solid #fff;
+    }
+    .ig-tab svg {
+      width: 22px; height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      color: #fff;
+      opacity: 0.5;
+    }
+    .ig-tab.active svg { opacity: 1; }
+
+    /* ── Post grid ─────────────────────────── */
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .ig-grid-item {
+      aspect-ratio: 1;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    /* Post 1 — Hero */
+    .post-1 {
+      background: linear-gradient(135deg, #06060e 0%, #0d1a3a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      gap: 4px;
+    }
+    .post-1 .logo-icon-sm {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .post-1 .logo-icon-sm svg { width: 14px; height: 14px; color:#fff; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .post-1 h3 { font-size: 11px; font-weight: 700; color: #fff; line-height: 1.2; }
+    .post-1 span { font-size: 9px; color: var(--blue-l); }
+
+    /* Post 2 — Stat */
+    .post-2 {
+      background: linear-gradient(135deg, #0a1628, #0d0d2b);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+    }
+    .post-2 strong { font-size: 26px; font-weight: 700; background: linear-gradient(135deg, var(--blue-l), #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .post-2 span { font-size: 8.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+    /* Post 3 — Service */
+    .post-3 {
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      gap: 6px;
+    }
+    .post-3 .icon-circle {
+      width: 32px; height: 32px;
+      background: var(--blue-dim);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .post-3 .icon-circle svg { width: 16px; height: 16px; color: var(--blue-l); fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .post-3 span { font-size: 9px; color: #fff; font-weight: 600; line-height: 1.3; }
+
+    /* Post 4 — Dark quote */
+    .post-4 {
+      background: linear-gradient(160deg, #06060e, #0d0d2b);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 10px;
+      text-align: center;
+      gap: 4px;
+    }
+    .post-4 p { font-size: 9px; color: var(--text); line-height: 1.4; font-weight: 500; }
+    .post-4 span { font-size: 8px; color: var(--blue); font-weight: 600; }
+
+    /* Post 5 — Green stat */
+    .post-5 {
+      background: linear-gradient(135deg, #05150f, #061a12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+    }
+    .post-5 strong { font-size: 26px; font-weight: 700; color: var(--green); }
+    .post-5 span { font-size: 8.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+    /* Post 6 — CTA */
+    .post-6 {
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      gap: 4px;
+    }
+    .post-6 span { font-size: 9px; color: rgba(255,255,255,0.85); font-weight: 500; }
+    .post-6 strong { font-size: 11px; color: #fff; font-weight: 700; }
+    .post-6 .cta-pill { margin-top: 4px; background: rgba(255,255,255,0.2); border-radius: 20px; padding: 3px 8px; font-size: 8px; color: #fff; font-weight: 600; }
+
+    /* Post 7 — Service 2 */
+    .post-7 {
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      gap: 6px;
+    }
+    .post-7 .icon-circle {
+      width: 32px; height: 32px;
+      background: rgba(16,185,129,0.12);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .post-7 .icon-circle svg { width: 16px; height: 16px; color: var(--green); fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .post-7 span { font-size: 9px; color: #fff; font-weight: 600; line-height: 1.3; }
+
+    /* Post 8 — stat 200+ */
+    .post-8 {
+      background: linear-gradient(135deg, #0d0620, #10062a);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+    }
+    .post-8 strong { font-size: 26px; font-weight: 700; background: linear-gradient(135deg, #a78bfa, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .post-8 span { font-size: 8.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+    /* Post 9 — brand */
+    .post-9 {
+      background: linear-gradient(160deg, #06060e 30%, #0d1535 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      gap: 3px;
+    }
+    .post-9 .glow-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 12px var(--blue);
+      margin-bottom: 4px;
+    }
+    .post-9 strong { font-size: 13px; font-weight: 700; background: linear-gradient(135deg, var(--blue-l), #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .post-9 span { font-size: 8px; color: var(--muted); }
+
+    /* ── Bottom nav ────────────────────────── */
+    .ig-bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 0 6px;
+      border-top: 1px solid #262626;
+      background: #000;
+    }
+    .ig-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .ig-nav-item svg {
+      width: 24px; height: 24px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.5;
+    }
+    .ig-nav-item.active svg { opacity: 1; }
+    .ig-nav-avatar {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      border: 2px solid #fff;
+    }
+
+    /* ── Separator label ───────────────────── */
+    .section-sep {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #555;
+      text-align: center;
+    }
+
+    /* ── Post full size ────────────────────── */
+    .post-full {
+      width: 375px;
+      background: #000;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 0 2px #2a2a2a;
+    }
+
+    .pf-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+    }
+    .pf-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pf-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pf-avatar svg { width: 16px; height: 16px; color:#fff; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .pf-name { font-size: 13px; font-weight: 600; color: #fff; }
+    .pf-time { font-size: 11px; color: #a8a8a8; }
+    .pf-more { color: #fff; font-size: 20px; line-height: 1; }
+
+    .pf-image {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Post image themes */
+    .pf-theme-hero {
+      background: linear-gradient(160deg, #06060e 0%, #0d1535 60%, #0a0a2a 100%);
+    }
+    .pf-theme-stat {
+      background: linear-gradient(135deg, #0a1628 0%, #060616 100%);
+    }
+    .pf-theme-cta {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+    }
+
+    /* Glow orb background */
+    .pf-image::before {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.18) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .pf-theme-cta::before { background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); }
+
+    .pf-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-l);
+      background: var(--blue-dim);
+      border: 1px solid rgba(59,130,246,0.25);
+      border-radius: 100px;
+      padding: 0.25em 0.9em;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .pf-theme-cta .pf-badge {
+      color: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    .pf-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .pf-title .grad { background: linear-gradient(135deg, var(--blue-l), #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    .pf-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 280px;
+      position: relative;
+    }
+    .pf-theme-cta .pf-sub { color: rgba(255,255,255,0.8); }
+
+    .pf-stat-num {
+      font-size: 64px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--blue-l), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .pf-stat-label {
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 6px;
+      position: relative;
+    }
+    .pf-stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+      position: relative;
+    }
+
+    .pf-logo-mark {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      position: relative;
+    }
+    .pf-logo-mark .icon {
+      width: 22px; height: 22px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pf-logo-mark .icon svg { width: 11px; height: 11px; color:#fff; fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+    .pf-logo-mark span { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.7); }
+    .pf-logo-mark span b { color: var(--blue-l); }
+
+    .pf-cta-pill {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      position: relative;
+    }
+
+    .pf-stats-row {
+      display: flex;
+      gap: 24px;
+      margin-top: 20px;
+      position: relative;
+    }
+    .pf-sitem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .pf-sitem strong { font-size: 20px; font-weight: 700; color: var(--blue-l); }
+    .pf-sitem span { font-size: 10px; color: var(--muted); text-align: center; line-height: 1.3; }
+
+    .pf-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 2px;
+    }
+    .pf-left-actions { display: flex; gap: 14px; align-items: center; }
+    .pf-action-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+    .pf-action-btn svg {
+      width: 24px; height: 24px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pf-action-btn.liked svg { stroke: #ff3040; fill: #ff3040; }
+
+    .pf-likes { font-size: 13px; font-weight: 600; color: #fff; padding: 4px 14px; }
+    .pf-caption { font-size: 13px; color: #fff; padding: 2px 14px 10px; line-height: 1.45; }
+    .pf-caption b { font-weight: 700; }
+    .pf-caption .hashtag { color: #6aaff5; }
+    .pf-comments { font-size: 13px; color: #a8a8a8; padding: 0 14px 10px; }
+    .pf-date { font-size: 11px; color: #555; padding: 0 14px 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* ── Story preview ─────────────────────── */
+    .story-wrap {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .story-phone {
+      width: 160px;
+      background: #000;
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.7), 0 0 0 2px #2a2a2a;
+      overflow: hidden;
+    }
+
+    .story-screen {
+      width: 100%;
+      aspect-ratio: 9/16;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 12px;
+      overflow: hidden;
+    }
+
+    .story-bars {
+      position: absolute;
+      top: 8px;
+      left: 8px; right: 8px;
+      display: flex;
+      gap: 3px;
+    }
+    .story-bar {
+      flex: 1;
+      height: 2px;
+      border-radius: 1px;
+      background: rgba(255,255,255,0.35);
+    }
+    .story-bar.active { background: rgba(255,255,255,0.9); }
+
+    .story-user {
+      position: absolute;
+      top: 20px;
+      left: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .story-av {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      border: 1.5px solid rgba(255,255,255,0.5);
+    }
+    .story-av svg { width: 12px; height: 12px; color:#fff; fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+    .story-name { font-size: 10px; font-weight: 600; color: #fff; }
+
+    .story-content { position: relative; z-index: 1; }
+
+    /* Story themes */
+    .s-theme-1 { background: linear-gradient(160deg, #06060e 0%, #0d1535 100%); }
+    .s-theme-2 { background: linear-gradient(160deg, #030b1e 0%, #06060e 100%); }
+    .s-theme-3 { background: linear-gradient(160deg, var(--blue), var(--purple)); }
+
+    .story-screen::before {
+      content: '';
+      position: absolute;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.22) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .s-theme-3::before { background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%); }
+
+    .story-big-num {
+      font-size: 42px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--blue-l), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .s-theme-3 .story-big-num { background: none; -webkit-text-fill-color: #fff; color: #fff; }
+
+    .story-label { font-size: 9px; color: var(--muted); line-height: 1.4; }
+    .s-theme-3 .story-label { color: rgba(255,255,255,0.8); }
+
+    .story-headline { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 4px; }
+    .story-sub { font-size: 9px; color: var(--muted); line-height: 1.4; }
+
+    .story-swipe {
+      position: absolute;
+      bottom: 12px;
+      left: 0; right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .story-swipe svg { width: 16px; height: 16px; color: rgba(255,255,255,0.6); fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .story-swipe span { font-size: 9px; color: rgba(255,255,255,0.6); font-weight: 500; }
+  </style>
+</head>
+<body>
+
+  <!-- ─ Label ─ -->
+  <p class="page-title">Vista Previa — Perfil de Instagram</p>
+
+  <!-- ══════════════════════════════════════════
+       PHONE: PERFIL
+  ══════════════════════════════════════════ -->
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="instagram-app">
+
+      <!-- Top bar -->
+      <div class="ig-topbar">
+        <span class="ig-username">flowai.oficial</span>
+        <div class="ig-topbar-icons">
+          <svg viewBox="0 0 24 24"><rect x="3" y="11" width="11" height="11" rx="2"/><path d="M3 11V7a5 5 0 0110 0v4"/><circle cx="18" cy="7" r="3"/><path d="M21 10l-1.5-1.5M21 4l-1.5 1.5"/></svg>
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </div>
+      </div>
+
+      <!-- Profile -->
+      <div class="ig-profile">
+        <div class="ig-profile-top">
+          <div class="ig-avatar-ring">
+            <div class="ig-avatar-inner">
+              <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+          </div>
+          <div class="ig-stats">
+            <div class="ig-stat"><strong>9</strong><span>publicaciones</span></div>
+            <div class="ig-stat"><strong>1.2K</strong><span>seguidores</span></div>
+            <div class="ig-stat"><strong>48</strong><span>seguidos</span></div>
+          </div>
+        </div>
+
+        <div class="ig-bio">
+          <p class="name">Flow AI ⚡</p>
+          <p class="desc">Automatizamos tu empresa con IA
+🤖 Facturación · Atención al cliente · Reportes
+📉 60% reducción de costos operativos
+🏢 +50 empresas ya automatizadas</p>
+          <a class="link" href="#">🔗 flowai.com</a>
+        </div>
+
+        <div class="ig-buttons">
+          <button class="ig-btn ig-btn-follow">Seguir</button>
+          <button class="ig-btn">Mensaje</button>
+          <button class="ig-btn" style="flex:0;padding:7px 10px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Highlights -->
+      <div class="ig-highlights">
+        <div class="ig-highlight">
+          <div class="ig-hl-ring">🤖</div>
+          <span class="ig-hl-label">Servicios</span>
+        </div>
+        <div class="ig-highlight">
+          <div class="ig-hl-ring">📊</div>
+          <span class="ig-hl-label">Casos</span>
+        </div>
+        <div class="ig-highlight">
+          <div class="ig-hl-ring">⚡</div>
+          <span class="ig-hl-label">Demo</span>
+        </div>
+        <div class="ig-highlight">
+          <div class="ig-hl-ring">💬</div>
+          <span class="ig-hl-label">Clientes</span>
+        </div>
+        <div class="ig-highlight">
+          <div class="ig-hl-ring">❓</div>
+          <span class="ig-hl-label">FAQ</span>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="ig-tabs">
+        <div class="ig-tab active">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </div>
+        <div class="ig-tab">
+          <svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+        </div>
+        <div class="ig-tab">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div class="ig-grid">
+
+        <!-- 1 -->
+        <div class="ig-grid-item post-1">
+          <div class="logo-icon-sm">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>Flow AI</h3>
+          <span>Automatización Empresarial</span>
+        </div>
+
+        <!-- 2 -->
+        <div class="ig-grid-item post-2">
+          <strong>+50</strong>
+          <span>Empresas<br>automatizadas</span>
+        </div>
+
+        <!-- 3 -->
+        <div class="ig-grid-item post-3">
+          <div class="icon-circle">
+            <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <span>Facturación<br>Automática</span>
+        </div>
+
+        <!-- 4 -->
+        <div class="ig-grid-item post-4">
+          <p>"Automatizamos tu empresa,<br>tú enfócate<br>en crecer."</p>
+          <span>— Flow AI</span>
+        </div>
+
+        <!-- 5 -->
+        <div class="ig-grid-item post-5">
+          <strong>60%</strong>
+          <span>Reducción<br>de costos</span>
+        </div>
+
+        <!-- 6 -->
+        <div class="ig-grid-item post-6">
+          <span>¿Listo para</span>
+          <strong>automatizar?</strong>
+          <div class="cta-pill">Agenda Demo</div>
+        </div>
+
+        <!-- 7 -->
+        <div class="ig-grid-item post-7">
+          <div class="icon-circle">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <span>Atención al<br>Cliente 24/7</span>
+        </div>
+
+        <!-- 8 -->
+        <div class="ig-grid-item post-8">
+          <strong>+200</strong>
+          <span>Procesos<br>automatizados</span>
+        </div>
+
+        <!-- 9 -->
+        <div class="ig-grid-item post-9">
+          <div class="glow-dot"></div>
+          <strong>Flow AI</strong>
+          <span>@flowai.oficial</span>
+        </div>
+
+      </div>
+
+      <!-- Bottom nav -->
+      <div class="ig-bottom-nav">
+        <div class="ig-nav-item active">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="ig-nav-item">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="ig-nav-item">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+        </div>
+        <div class="ig-nav-item">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <div class="ig-nav-item active">
+          <div class="ig-nav-avatar"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─ Label ─ -->
+  <p class="section-sep">— Posts individuales —</p>
+
+  <!-- ══════════════════════════════════════════
+       POST 1: HERO
+  ══════════════════════════════════════════ -->
+  <div class="post-full">
+    <div class="pf-topbar">
+      <div class="pf-user">
+        <div class="pf-avatar">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div>
+          <div class="pf-name">flowai.oficial</div>
+          <div class="pf-time">Hace 2 horas</div>
+        </div>
+      </div>
+      <span class="pf-more">···</span>
+    </div>
+
+    <div class="pf-image pf-theme-hero">
+      <div class="pf-badge">Automatización Empresarial con IA</div>
+      <div class="pf-title">
+        <span class="grad">Flow AI</span>
+      </div>
+      <p class="pf-sub">Automatizamos tu empresa,<br>tú enfócate en crecer.</p>
+      <div class="pf-stats-row">
+        <div class="pf-sitem"><strong>+50</strong><span>Empresas<br>automatizadas</span></div>
+        <div class="pf-sitem"><strong>60%</strong><span>Reducción<br>de costos</span></div>
+        <div class="pf-sitem"><strong>+200</strong><span>Procesos<br>automatizados</span></div>
+      </div>
+      <div class="pf-logo-mark">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <span>Flow<b>AI</b></span>
+      </div>
+    </div>
+
+    <div class="pf-actions">
+      <div class="pf-left-actions">
+        <button class="pf-action-btn">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <button class="pf-action-btn">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </button>
+        <button class="pf-action-btn">
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <button class="pf-action-btn">
+        <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+      </button>
+    </div>
+    <div class="pf-likes">312 Me gusta</div>
+    <div class="pf-caption"><b>flowai.oficial</b> Transformamos empresas con el poder de la IA. Facturación, atención al cliente, reportes — todo automatizado para que tu equipo se enfoque en lo que importa. <span class="hashtag">#FlowAI #AutomatizaciónIA #InteligenciaArtificial #Empresas #Tecnología</span></div>
+    <div class="pf-comments">Ver los 24 comentarios</div>
+    <div class="pf-date">14 de abril</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       POST 2: STAT 60%
+  ══════════════════════════════════════════ -->
+  <div class="post-full">
+    <div class="pf-topbar">
+      <div class="pf-user">
+        <div class="pf-avatar">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div>
+          <div class="pf-name">flowai.oficial</div>
+          <div class="pf-time">Hace 1 día</div>
+        </div>
+      </div>
+      <span class="pf-more">···</span>
+    </div>
+
+    <div class="pf-image pf-theme-stat">
+      <div class="pf-badge">Resultados reales</div>
+      <div class="pf-stat-num">60%</div>
+      <div class="pf-stat-label">Reducción de costos operativos</div>
+      <div class="pf-stat-sub">Promedio en empresas que implementaron<br>nuestros flujos de automatización con IA</div>
+      <div class="pf-logo-mark" style="margin-top:20px;">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <span>Flow<b>AI</b></span>
+      </div>
+    </div>
+
+    <div class="pf-actions">
+      <div class="pf-left-actions">
+        <button class="pf-action-btn liked">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <button class="pf-action-btn">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </button>
+        <button class="pf-action-btn">
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <button class="pf-action-btn">
+        <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+      </button>
+    </div>
+    <div class="pf-likes">587 Me gusta</div>
+    <div class="pf-caption"><b>flowai.oficial</b> El 60% de reducción de costos no es marketing — es el resultado promedio de nuestros clientes. ¿Tu empresa sigue pagando por tareas que una IA puede hacer? 👇 Escríbenos. <span class="hashtag">#AutomatizaciónEmpresarial #ReducciónDeCostos #IA #Eficiencia</span></div>
+    <div class="pf-comments">Ver los 41 comentarios</div>
+    <div class="pf-date">13 de abril</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       POST 3: CTA
+  ══════════════════════════════════════════ -->
+  <div class="post-full">
+    <div class="pf-topbar">
+      <div class="pf-user">
+        <div class="pf-avatar">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div>
+          <div class="pf-name">flowai.oficial</div>
+          <div class="pf-time">Hace 3 días</div>
+        </div>
+      </div>
+      <span class="pf-more">···</span>
+    </div>
+
+    <div class="pf-image pf-theme-cta">
+      <div class="pf-badge">¿Listo para el siguiente nivel?</div>
+      <div class="pf-title" style="color:#fff;">Agenda tu<br>Demo gratis</div>
+      <p class="pf-sub">Mostramos en 30 min cómo automatizar<br>los procesos clave de tu empresa.</p>
+      <div class="pf-cta-pill">Agenda ahora →</div>
+      <div class="pf-logo-mark" style="margin-top:20px;">
+        <div class="icon" style="background:rgba(255,255,255,0.2);"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <span style="color:rgba(255,255,255,0.8);">Flow<b style="color:#fff;">AI</b></span>
+      </div>
+    </div>
+
+    <div class="pf-actions">
+      <div class="pf-left-actions">
+        <button class="pf-action-btn">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <button class="pf-action-btn">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </button>
+        <button class="pf-action-btn">
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <button class="pf-action-btn">
+        <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+      </button>
+    </div>
+    <div class="pf-likes">248 Me gusta</div>
+    <div class="pf-caption"><b>flowai.oficial</b> Una demo de 30 minutos puede cambiar cómo opera tu empresa para siempre. Sin compromiso, sin costos. Solo resultados. Link en bio 🔗 <span class="hashtag">#Demo #FlowAI #AutomatizaciónIA #StartupLatam #NegociosDigitales</span></div>
+    <div class="pf-comments">Ver los 18 comentarios</div>
+    <div class="pf-date">11 de abril</div>
+  </div>
+
+  <!-- ─ Label ─ -->
+  <p class="section-sep">— Stories —</p>
+
+  <!-- ══════════════════════════════════════════
+       STORIES
+  ══════════════════════════════════════════ -->
+  <div class="story-wrap">
+
+    <!-- Story 1 -->
+    <div class="story-phone">
+      <div class="story-screen s-theme-1">
+        <div class="story-bars">
+          <div class="story-bar active"></div>
+          <div class="story-bar"></div>
+          <div class="story-bar"></div>
+        </div>
+        <div class="story-user">
+          <div class="story-av"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <span class="story-name">flowai.oficial</span>
+        </div>
+        <div class="story-content">
+          <div class="story-big-num">+50</div>
+          <div class="story-label">empresas ya<br>automatizadas ⚡</div>
+        </div>
+        <div class="story-swipe">
+          <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+          <span>Ver más</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story 2 -->
+    <div class="story-phone">
+      <div class="story-screen s-theme-2">
+        <div class="story-bars">
+          <div class="story-bar active"></div>
+          <div class="story-bar active"></div>
+          <div class="story-bar"></div>
+        </div>
+        <div class="story-user">
+          <div class="story-av"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <span class="story-name">flowai.oficial</span>
+        </div>
+        <div class="story-content">
+          <div class="story-headline">Automatizamos tu empresa</div>
+          <div class="story-sub">Facturación · Atención al cliente<br>Reportes · Mucho más</div>
+        </div>
+        <div class="story-swipe">
+          <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+          <span>Ver más</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story 3 -->
+    <div class="story-phone">
+      <div class="story-screen s-theme-3">
+        <div class="story-bars">
+          <div class="story-bar active"></div>
+          <div class="story-bar active"></div>
+          <div class="story-bar active"></div>
+        </div>
+        <div class="story-user">
+          <div class="story-av"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <span class="story-name">flowai.oficial</span>
+        </div>
+        <div class="story-content">
+          <div class="story-big-num">Demo</div>
+          <div class="story-label">Agenda gratis<br>30 min · Sin compromiso</div>
+        </div>
+        <div class="story-swipe">
+          <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+          <span>Agendar ahora</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
